@@ -33,6 +33,14 @@ CUT,CUT,Timber & Forestry,theme,Invesco MSCI Global Timber ETF
 XLF,XLF,SECTOR: US Financials,sector,Financial Select Sector SPDR
 XLK,XLK,SECTOR: US Technology,sector,Technology Select Sector SPDR
 XLE,XLE,SECTOR: US Energy,sector,Energy Select Sector SPDR
+XLB,XLB,SECTOR: US Materials,sector,Materials Select Sector SPDR
+XLI,XLI,SECTOR: US Industrials,sector,Industrial Select Sector SPDR
+XLY,XLY,SECTOR: US Consumer Discretionary,sector,Consumer Discretionary Select Sector SPDR
+XLP,XLP,SECTOR: US Consumer Staples,sector,Consumer Staples Select Sector SPDR
+XLV,XLV,SECTOR: US Health Care,sector,Health Care Select Sector SPDR
+XLC,XLC,SECTOR: US Communication Services,sector,Communication Services Select Sector SPDR
+XLU,XLU,SECTOR: US Utilities,sector,Utilities Select Sector SPDR
+XLRE,XLRE,SECTOR: US Real Estate,sector,Real Estate Select Sector SPDR
 KRE,KRE,SUBSECTOR: US Banks,subsector,SPDR S&P Regional Banking ETF
 IGV,IGV,SUBSECTOR: US Software,subsector,iShares Expanded Tech-Software ETF
 XBI,XBI,SUBSECTOR: US Biotech,subsector,SPDR S&P Biotech ETF
