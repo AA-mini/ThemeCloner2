@@ -130,7 +130,9 @@ def _pull_returns(tickers: list, label: str, start: str,
             # single ticker edge case
             if len(chunk) == 1 and px.shape[1] != 1:
                 px.columns = chunk
-            frames.append(px.resample(freq).last())
+            # freq=None keeps the raw daily series. Used by the daily
+            # measurement layer; the weekly pipeline passes freq="W-FRI".
+            frames.append(px.resample(freq).last() if freq else px)
         except Exception as e:
             print(f"    batch {i+1} failed: {e}")
 
@@ -192,7 +194,8 @@ def _cached_returns(cache_name: str, pull_fn, refresh: bool = False, **kwargs) -
 
 # -------------------- 3. ETF returns --------------------
 
-def pull_etf_returns(etf_config: pd.DataFrame, start: str, end=None) -> pd.DataFrame:
+def pull_etf_returns(etf_config: pd.DataFrame, start: str, end=None,
+                      freq: str = FREQ) -> pd.DataFrame:
     """
     Pulls weekly returns for the ETFs defined in etfs.csv.
     Uses yf_ticker for the API call, renames columns to Bloomberg ticker.
@@ -204,7 +207,7 @@ def pull_etf_returns(etf_config: pd.DataFrame, start: str, end=None) -> pd.DataF
     bbg_tickers = etf_config["ticker"].tolist()
     yf_to_bbg   = dict(zip(yf_tickers, bbg_tickers))
 
-    returns = _pull_returns(yf_tickers, "ETF panel", start, end)
+    returns = _pull_returns(yf_tickers, "ETF panel", start, end, freq=freq)
 
     # rename yf_ticker columns back to Bloomberg labels
     returns.columns = [yf_to_bbg.get(c, c) for c in returns.columns]

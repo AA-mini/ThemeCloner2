@@ -55,6 +55,13 @@ def get_ff_factors(start: str = "2017-01-01", end: str = None,
         ff5_name = "F-F_Research_Data_5_Factors_2x3_daily"
         mom_name = "F-F_Momentum_Factor_daily"
         resample_to = "W-FRI"
+    elif freq == "daily":
+        # Same source files as weekly, kept at daily frequency. Used by the
+        # measurement layer (Tests 1 and 2), which needs about five times more
+        # observations per forward window than the weekly pipeline provides.
+        ff5_name = "F-F_Research_Data_5_Factors_2x3_daily"
+        mom_name = "F-F_Momentum_Factor_daily"
+        resample_to = None
     else:
         ff5_name = "F-F_Research_Data_5_Factors_2x3"
         mom_name = "F-F_Momentum_Factor"
