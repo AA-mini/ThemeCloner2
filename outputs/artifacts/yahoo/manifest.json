@@ -1,0 +1,11 @@
+{
+  "run_tag": "yahoo",
+  "universe_source": "yahoo",
+  "survivors_only": false,
+  "weekly_panel": "tgt_returns.parquet",
+  "daily_panel": "tgt_returns_daily.parquet",
+  "start_date": "2018-01-01",
+  "end_date": "2026-07-31",
+  "rebalance_freq": "Q",
+  "n_placebos": 20
+}
