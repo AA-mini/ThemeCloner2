@@ -2,9 +2,6 @@ ticker,yf_ticker,theme,type,description
 BOTZ,BOTZ,Robotics & AI,theme,Global X Robotics & AI ETF
 ROBO,ROBO,Robotics & AI,theme,ROBO Global Robotics & Automation ETF
 IRBO,IRBO,Robotics & AI,theme,iShares Robotics & AI Multisector ETF
-IGPT,IGPT,AI Infrastructure,theme,iShares Exponential Technologies ETF
-QTUM,QTUM,AI Infrastructure,theme,Defiance Quantum ETF
-SOXX,SOXX,AI Infrastructure,theme,iShares Semiconductor ETF
 ICLN,ICLN,Clean Energy,theme,iShares Global Clean Energy ETF
 QCLN,QCLN,Clean Energy,theme,First Trust NASDAQ Clean Edge Green Energy ETF
 PBW,PBW,Clean Energy,theme,Invesco WilderHill Clean Energy ETF
@@ -22,14 +19,46 @@ IFRA,IFRA,US Infrastructure,theme,iShares US Infrastructure ETF
 MOO,MOO,Agribusiness,theme,VanEck Agribusiness ETF
 VEGI,VEGI,Agribusiness,theme,iShares MSCI Agriculture Producers ETF
 PBJ,PBJ,Agribusiness,theme,Invesco Food & Beverage ETF
-URA,URA,Critical Minerals,theme,Global X Uranium ETF
 LIT,LIT,Critical Minerals,theme,Global X Lithium & Battery Tech ETF
 COPX,COPX,Critical Minerals,theme,Global X Copper Miners ETF
+URA,URA,Nuclear Energy,theme,Global X Uranium ETF
+NLR,NLR,Nuclear Energy,theme,VanEck Uranium and Nuclear ETF
 PHO,PHO,Water,theme,Invesco Water Resources ETF
 FIW,FIW,Water,theme,First Trust Water ETF
 CGW,CGW,Water,theme,Invesco S&P Global Water Index ETF
 WOOD,WOOD,Timber & Forestry,theme,iShares Global Timber & Forestry ETF
 CUT,CUT,Timber & Forestry,theme,Invesco MSCI Global Timber ETF
+IGF,IGF,Global Infrastructure,theme,iShares Global Infrastructure ETF
+GII,GII,Global Infrastructure,theme,SPDR S&P Global Infrastructure ETF
+NFRA,NFRA,Global Infrastructure,theme,FlexShares STOXX Global Broad Infrastructure ETF
+TOLZ,TOLZ,Global Infrastructure,theme,ProShares DJ Brookfield Global Infrastructure ETF
+GDX,GDX,Precious Metals Miners,theme,VanEck Gold Miners ETF
+GDXJ,GDXJ,Precious Metals Miners,theme,VanEck Junior Gold Miners ETF
+RING,RING,Precious Metals Miners,theme,iShares MSCI Global Gold Miners ETF
+SIL,SIL,Precious Metals Miners,theme,Global X Silver Miners ETF
+SILJ,SILJ,Precious Metals Miners,theme,Amplify Junior Silver Miners ETF
+FDN,FDN,Internet & E-commerce,theme,First Trust Dow Jones Internet Index Fund
+PNQI,PNQI,Internet & E-commerce,theme,Invesco NASDAQ Internet ETF
+IBUY,IBUY,Internet & E-commerce,theme,Amplify Online Retail ETF
+SOXX,SOXX,INDUSTRY: Semiconductors,theme,iShares Semiconductor ETF
+SMH,SMH,INDUSTRY: Semiconductors,theme,VanEck Semiconductor ETF
+XSD,XSD,INDUSTRY: Semiconductors,theme,SPDR S&P Semiconductor ETF
+PSI,PSI,INDUSTRY: Semiconductors,theme,Invesco Semiconductors ETF
+ITB,ITB,INDUSTRY: Homebuilders,theme,iShares US Home Construction ETF
+XHB,XHB,INDUSTRY: Homebuilders,theme,SPDR S&P Homebuilders ETF
+PKB,PKB,INDUSTRY: Homebuilders,theme,Invesco Building & Construction ETF
+AMLP,AMLP,INDUSTRY: Midstream Energy,theme,Alerian MLP ETF
+MLPA,MLPA,INDUSTRY: Midstream Energy,theme,Global X MLP ETF
+ENFR,ENFR,INDUSTRY: Midstream Energy,theme,Alerian Energy Infrastructure ETF
+IBB,IBB,INDUSTRY: Biotech,theme,iShares Biotechnology ETF
+ARKG,ARKG,INDUSTRY: Biotech,theme,ARK Genomic Revolution ETF
+KIE,KIE,INDUSTRY: Insurance,theme,SPDR S&P Insurance ETF
+IAK,IAK,INDUSTRY: Insurance,theme,iShares US Insurance ETF
+PPH,PPH,INDUSTRY: Pharmaceuticals,theme,VanEck Pharmaceutical ETF
+XPH,XPH,INDUSTRY: Pharmaceuticals,theme,SPDR S&P Pharmaceuticals ETF
+IHE,IHE,INDUSTRY: Pharmaceuticals,theme,iShares US Pharmaceuticals ETF
+PEJ,PEJ,INDUSTRY: Travel & Leisure,theme,Invesco Leisure & Entertainment ETF
+JETS,JETS,INDUSTRY: Travel & Leisure,theme,US Global Jets ETF
 XLF,XLF,SECTOR: US Financials,sector,Financial Select Sector SPDR
 XLK,XLK,SECTOR: US Technology,sector,Technology Select Sector SPDR
 XLE,XLE,SECTOR: US Energy,sector,Energy Select Sector SPDR
