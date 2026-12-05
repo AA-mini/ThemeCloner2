@@ -1,0 +1,20 @@
+group,funds,n_funds,low_coverage,closest_sector,corr_sector,closest_theme,corr_theme,decision
+Oil Services,"XES, OIH, IEZ, PXJ",4,,XLE,0.797,Water,-0.195,KEEP
+Pharmaceuticals,"PPH, XPH, IHE",3,,XLV,0.776,Internet & E-commerce,-0.257,KEEP
+Semiconductors,"SOXX, SMH, XSD, PSI",4,,XLK,0.676,Robotics & AI,0.405,KEEP
+Midstream Energy,"AMLP, MLPA, ENFR",3,,XLE,0.668,Global Infrastructure,0.361,KEEP
+Capital Markets,"KCE, IAI",2,,XLF,0.621,Fintech,0.34,KEEP
+Insurance,"KIE, IAK, KBWP",3,,XLF,0.585,Robotics & AI,-0.237,KEEP
+Health Care Providers,"IHF, XHS",2,,XLV,0.576,Water,0.196,KEEP
+Biotech,"IBB, XBI",2,,XLV,0.558,Internet & E-commerce,-0.262,KEEP
+Medical Devices,"IHI, XHE",2,,XLV,0.557,Water,0.283,KEEP
+Metals & Mining,"XME, PICK",2,,XLB,0.52,Critical Minerals,0.743,KEEP
+Banks,"KBE, KRE, IAT, KBWB, QABA",5,,XLF,0.434,Precious Metals Miners,-0.291,KEEP
+Transportation,"XTN, IYT",2,,XLI,0.418,US Infrastructure,0.199,KEEP
+Retail,"XRT, RTH",2,,XLY,0.39,Internet & E-commerce,0.308,KEEP
+Mortgage REITs,"REM, MORT",2,,XLRE,0.376,Global Infrastructure,0.318,KEEP
+Homebuilders,"ITB, XHB, PKB",3,,XLI,0.341,Water,0.449,KEEP
+Travel & Leisure,"PEJ, JETS",2,,XLY,0.24,Internet & E-commerce,0.271,KEEP
+Telecom,"IYZ, XTL",2,,XLU,0.184,Nuclear Energy,0.185,KEEP
+Software,"IGV, XSW",2,,XLI,-0.253,Cybersecurity,0.699,KEEP
+Oil & Gas E&P,"XOP, IEO, PXE",3,,XLE,0.921,Water,-0.239,DROP: near-copy of XLE

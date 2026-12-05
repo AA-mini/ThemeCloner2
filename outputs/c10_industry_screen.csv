@@ -1,0 +1,52 @@
+group,ticker,status,first,peak_cap_musd,spans,now_in_config,names
+Banks,KBE,USABLE,2016-01-04,4346,1,,SPDR Series Trust: State Street SPDR S&P Ban
+Banks,KRE,USABLE,2016-01-04,5948,1,SUBSECTOR: US Banks,SPDR Series Trust: State Street SPDR S&P Reg
+Banks,IAT,USABLE,2016-01-04,1538,1,,iShares Trust: iShares US Regional Banks ETF
+Banks,KBWB,USABLE,2016-01-04,7177,1,,Invesco Exchange-Traded Fund Trust II: Inves
+Banks,KBWR,not in CRSP,,,,,
+Banks,QABA,USABLE,2016-01-04,502,1,,First Trust Exchange-Traded Fund: First Trus
+Capital Markets,KCE,USABLE,2016-01-04,631,1,,SPDR Series Trust: State Street SPDR S&P Cap
+Capital Markets,IAI,USABLE,2016-01-04,2286,1,,iShares Trust: iShares US Broker-Dealers & S
+Insurance,KIE,USABLE,2016-01-04,1143,1,INDUSTRY: Insurance,SPDR Series Trust: State Street SPDR S&P Ins
+Insurance,IAK,USABLE,2016-01-04,872,1,INDUSTRY: Insurance,iShares Trust: iShares US Insurance ETF
+Insurance,KBWP,USABLE,2016-01-04,556,1,,Invesco Exchange-Traded Fund Trust II: Inves
+Mortgage REITs,REM,USABLE,2016-01-04,1664,1,,iShares Trust: iShares Mortgage Real Estate 
+Mortgage REITs,MORT,USABLE,2016-01-04,409,1,,VanEck ETF Trust: VanEck Mortgage REIT Incom
+Software,IGV,USABLE,2016-01-04,17280,1,SUBSECTOR: US Software,iShares Trust: iShares Expanded Tech-Softwar
+Software,XSW,USABLE,2016-01-04,690,1,,SPDR Series Trust: State Street SPDR S&P Sof
+Semiconductors,SOXX,USABLE,2016-01-04,50548,1,INDUSTRY: Semiconductors,iShares Trust: iShares Semiconductor ETF
+Semiconductors,SMH,USABLE,2016-01-04,85715,1,INDUSTRY: Semiconductors,VanEck ETF Trust: VanEck Semiconductor ETF
+Semiconductors,XSD,USABLE,2016-01-04,3541,1,INDUSTRY: Semiconductors,SPDR Series Trust: State Street SPDR S&P Sem
+Semiconductors,PSI,USABLE,2016-01-04,3134,1,INDUSTRY: Semiconductors,Invesco Exchange-Traded Fund Trust: Invesco 
+Biotech,IBB,USABLE,2016-01-04,11894,1,INDUSTRY: Biotech,iShares Trust: iShares Biotechnology ETF
+Biotech,XBI,USABLE,2016-01-04,11601,1,SUBSECTOR: US Biotech,SPDR Series Trust: State Street SPDR S&P Bio
+Pharmaceuticals,PPH,USABLE,2016-01-04,1336,1,INDUSTRY: Pharmaceuticals,VanEck ETF Trust: VanEck Pharmaceutical ETF
+Pharmaceuticals,XPH,USABLE,2016-01-04,658,1,INDUSTRY: Pharmaceuticals,SPDR Series Trust: State Street SPDR S&P Pha
+Pharmaceuticals,IHE,USABLE,2016-01-04,1736,1,INDUSTRY: Pharmaceuticals,iShares Trust: iShares US Pharmaceuticals ET
+Medical Devices,IHI,USABLE,2016-01-04,9566,1,,iShares Trust: iShares US Medical Devices ET
+Medical Devices,XHE,USABLE,2016-01-04,843,1,,SPDR Series Trust: State Street SPDR S&P Hea
+Health Care Providers,IHF,USABLE,2016-01-04,1661,1,,iShares Trust: iShares US Healthcare Provide
+Health Care Providers,XHS,USABLE,2016-01-04,297,1,,SPDR Series Trust: State Street SPDR S&P Hea
+Oil & Gas E&P,XOP,USABLE,2016-01-04,6549,1,,SPDR Series Trust: State Street SPDR S&P Oil
+Oil & Gas E&P,IEO,USABLE,2016-01-04,1229,1,,iShares Trust: iShares US Oil & Gas Explorat
+Oil & Gas E&P,PXE,USABLE,2016-01-04,456,1,,Invesco Exchange-Traded Fund Trust: Invesco 
+Oil Services,XES,USABLE,2016-01-04,598,1,,SPDR Series Trust: State Street SPDR S&P Oil
+Oil Services,OIH,USABLE,2016-01-04,4226,1,,VanEck ETF Trust: VanEck Oil Services ETF
+Oil Services,IEZ,USABLE,2016-01-04,667,1,,iShares Trust: iShares US Oil Equipment & Se
+Oil Services,PXJ,USABLE,2016-01-04,141,1,,Invesco Exchange-Traded Fund Trust: Invesco 
+Midstream Energy,AMLP,USABLE,2016-01-04,13601,1,INDUSTRY: Midstream Energy,ALPS ETF Trust: Alerian MLP ETF
+Midstream Energy,MLPA,USABLE,2016-01-04,2455,1,INDUSTRY: Midstream Energy,Global X Funds: Global X MLP ETF
+Midstream Energy,ENFR,USABLE,2016-01-04,568,1,INDUSTRY: Midstream Energy,ALPS ETF Trust: Alerian Energy Infrastructur
+Transportation,XTN,USABLE,2016-01-04,990,1,,SPDR Series Trust: State Street SPDR S&P Tra
+Transportation,IYT,USABLE,2016-01-04,2462,1,,iShares Trust: iShares US Transportation ETF
+Homebuilders,ITB,USABLE,2016-01-04,3693,1,INDUSTRY: Homebuilders,iShares Trust: iShares US Home Construction 
+Homebuilders,XHB,USABLE,2016-01-04,2526,1,INDUSTRY: Homebuilders,SPDR Series Trust: State Street SPDR S&P Hom
+Homebuilders,PKB,USABLE,2016-01-04,499,1,INDUSTRY: Homebuilders,Invesco Exchange-Traded Fund Trust: Invesco 
+Retail,XRT,USABLE,2016-01-04,1194,1,,SPDR Series Trust: State Street PDR S&P Reta
+Retail,RTH,USABLE,2016-01-04,283,1,,VanEck ETF Trust: VanEck Retail ETF
+Travel & Leisure,PEJ,USABLE,2016-01-04,1964,1,INDUSTRY: Travel & Leisure,Invesco Exchange-Traded Fund Trust: Invesco 
+Travel & Leisure,JETS,USABLE,2016-01-04,4184,1,INDUSTRY: Travel & Leisure,ETF Series Solutions: US Global Jets ETF
+Metals & Mining,XME,USABLE,2016-01-04,5646,1,,SPDR Series Trust: State Street SPDR S&P Met
+Metals & Mining,PICK,USABLE,2016-01-04,2638,1,,"iShares, Inc: iShares MSCI Global Metals & M"
+Telecom,IYZ,USABLE,2016-01-04,1292,1,,iShares Trust: iShares US Telecommunications
+Telecom,XTL,USABLE,2016-01-04,922,1,,SPDR Series Trust: State Street SPDR S&P Tel

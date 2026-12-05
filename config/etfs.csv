@@ -40,23 +40,51 @@ SILJ,SILJ,Precious Metals Miners,theme,Amplify Junior Silver Miners ETF
 FDN,FDN,Internet & E-commerce,theme,First Trust Dow Jones Internet Index Fund
 PNQI,PNQI,Internet & E-commerce,theme,Invesco NASDAQ Internet ETF
 IBUY,IBUY,Internet & E-commerce,theme,Amplify Online Retail ETF
+KRE,KRE,INDUSTRY: Banks,theme,SPDR S&P Regional Banking ETF
+KBE,KBE,INDUSTRY: Banks,theme,SPDR S&P Bank ETF
+IAT,IAT,INDUSTRY: Banks,theme,iShares US Regional Banks ETF
+KBWB,KBWB,INDUSTRY: Banks,theme,Invesco KBW Bank ETF
+QABA,QABA,INDUSTRY: Banks,theme,First Trust NASDAQ ABA Community Bank Index Fund
+IBB,IBB,INDUSTRY: Biotech,theme,iShares Biotechnology ETF
+XBI,XBI,INDUSTRY: Biotech,theme,SPDR S&P Biotech ETF
+KCE,KCE,INDUSTRY: Capital Markets,theme,SPDR S&P Capital Markets ETF
+IAI,IAI,INDUSTRY: Capital Markets,theme,iShares US Broker-Dealers & Securities Exchanges ETF
+IHF,IHF,INDUSTRY: Health Care Providers,theme,iShares US Healthcare Providers ETF
+XHS,XHS,INDUSTRY: Health Care Providers,theme,SPDR S&P Health Care Services ETF
+ITB,ITB,INDUSTRY: Homebuilders,theme,iShares US Home Construction ETF
+XHB,XHB,INDUSTRY: Homebuilders,theme,SPDR S&P Homebuilders ETF
+PKB,PKB,INDUSTRY: Homebuilders,theme,Invesco Building & Construction ETF
+KIE,KIE,INDUSTRY: Insurance,theme,SPDR S&P Insurance ETF
+IAK,IAK,INDUSTRY: Insurance,theme,iShares US Insurance ETF
+KBWP,KBWP,INDUSTRY: Insurance,theme,Invesco KBW Property & Casualty Insurance ETF
+IHI,IHI,INDUSTRY: Medical Devices,theme,iShares US Medical Devices ETF
+XHE,XHE,INDUSTRY: Medical Devices,theme,SPDR S&P Health Care Equipment ETF
+XME,XME,INDUSTRY: Metals & Mining,theme,SPDR S&P Metals & Mining ETF
+PICK,PICK,INDUSTRY: Metals & Mining,theme,iShares MSCI Global Metals & Mining Producers ETF
+AMLP,AMLP,INDUSTRY: Midstream Energy,theme,Alerian MLP ETF
+MLPA,MLPA,INDUSTRY: Midstream Energy,theme,Global X MLP ETF
+ENFR,ENFR,INDUSTRY: Midstream Energy,theme,Alerian Energy Infrastructure ETF
+REM,REM,INDUSTRY: Mortgage REITs,theme,iShares Mortgage Real Estate ETF
+MORT,MORT,INDUSTRY: Mortgage REITs,theme,VanEck Mortgage REIT Income ETF
+XES,XES,INDUSTRY: Oil Services,theme,SPDR S&P Oil & Gas Equipment & Services ETF
+OIH,OIH,INDUSTRY: Oil Services,theme,VanEck Oil Services ETF
+IEZ,IEZ,INDUSTRY: Oil Services,theme,iShares US Oil Equipment & Services ETF
+PXJ,PXJ,INDUSTRY: Oil Services,theme,Invesco Oil & Gas Services ETF
+PPH,PPH,INDUSTRY: Pharmaceuticals,theme,VanEck Pharmaceutical ETF
+XPH,XPH,INDUSTRY: Pharmaceuticals,theme,SPDR S&P Pharmaceuticals ETF
+IHE,IHE,INDUSTRY: Pharmaceuticals,theme,iShares US Pharmaceuticals ETF
+XRT,XRT,INDUSTRY: Retail,theme,SPDR S&P Retail ETF
+RTH,RTH,INDUSTRY: Retail,theme,VanEck Retail ETF
 SOXX,SOXX,INDUSTRY: Semiconductors,theme,iShares Semiconductor ETF
 SMH,SMH,INDUSTRY: Semiconductors,theme,VanEck Semiconductor ETF
 XSD,XSD,INDUSTRY: Semiconductors,theme,SPDR S&P Semiconductor ETF
 PSI,PSI,INDUSTRY: Semiconductors,theme,Invesco Semiconductors ETF
-ITB,ITB,INDUSTRY: Homebuilders,theme,iShares US Home Construction ETF
-XHB,XHB,INDUSTRY: Homebuilders,theme,SPDR S&P Homebuilders ETF
-PKB,PKB,INDUSTRY: Homebuilders,theme,Invesco Building & Construction ETF
-AMLP,AMLP,INDUSTRY: Midstream Energy,theme,Alerian MLP ETF
-MLPA,MLPA,INDUSTRY: Midstream Energy,theme,Global X MLP ETF
-ENFR,ENFR,INDUSTRY: Midstream Energy,theme,Alerian Energy Infrastructure ETF
-IBB,IBB,INDUSTRY: Biotech,theme,iShares Biotechnology ETF
-ARKG,ARKG,INDUSTRY: Biotech,theme,ARK Genomic Revolution ETF
-KIE,KIE,INDUSTRY: Insurance,theme,SPDR S&P Insurance ETF
-IAK,IAK,INDUSTRY: Insurance,theme,iShares US Insurance ETF
-PPH,PPH,INDUSTRY: Pharmaceuticals,theme,VanEck Pharmaceutical ETF
-XPH,XPH,INDUSTRY: Pharmaceuticals,theme,SPDR S&P Pharmaceuticals ETF
-IHE,IHE,INDUSTRY: Pharmaceuticals,theme,iShares US Pharmaceuticals ETF
+IGV,IGV,INDUSTRY: Software,theme,iShares Expanded Tech-Software ETF
+XSW,XSW,INDUSTRY: Software,theme,SPDR S&P Software & Services ETF
+IYZ,IYZ,INDUSTRY: Telecom,theme,iShares US Telecommunications ETF
+XTL,XTL,INDUSTRY: Telecom,theme,SPDR S&P Telecom ETF
+XTN,XTN,INDUSTRY: Transportation,theme,SPDR S&P Transportation ETF
+IYT,IYT,INDUSTRY: Transportation,theme,iShares Transportation Average ETF
 PEJ,PEJ,INDUSTRY: Travel & Leisure,theme,Invesco Leisure & Entertainment ETF
 JETS,JETS,INDUSTRY: Travel & Leisure,theme,US Global Jets ETF
 XLF,XLF,SECTOR: US Financials,sector,Financial Select Sector SPDR
@@ -70,9 +98,6 @@ XLV,XLV,SECTOR: US Health Care,sector,Health Care Select Sector SPDR
 XLC,XLC,SECTOR: US Communication Services,sector,Communication Services Select Sector SPDR
 XLU,XLU,SECTOR: US Utilities,sector,Utilities Select Sector SPDR
 XLRE,XLRE,SECTOR: US Real Estate,sector,Real Estate Select Sector SPDR
-KRE,KRE,SUBSECTOR: US Banks,subsector,SPDR S&P Regional Banking ETF
-IGV,IGV,SUBSECTOR: US Software,subsector,iShares Expanded Tech-Software ETF
-XBI,XBI,SUBSECTOR: US Biotech,subsector,SPDR S&P Biotech ETF
 IUSG,IUSG,Factor1,factor,iShares Core S&P U.S. Growth ETF
 VLUE,VLUE,Factor2,factor,iShares MSCI USA Value Factor ETF
 QUAL,QUAL,Factor3,factor,iShares MSCI USA Quality Factor ETF
