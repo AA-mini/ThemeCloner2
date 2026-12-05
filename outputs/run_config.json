@@ -1,6 +1,6 @@
 {
   "COSINE_QUANTILE": 0.25,
-  "CRSP_SURVIVORS_ONLY": true,
+  "CRSP_SURVIVORS_ONLY": false,
   "DAILY_START": "2021-01-01",
   "END_DATE": "2026-07-31",
   "GAMMA": 10.0,
@@ -34,7 +34,7 @@
   "REFRESH_TARGET_CACHE": false,
   "ROLLING_WINDOW_WEEKS": 208,
   "ROOT": "C:\\Users\\aamin\\ThemeCloner2",
-  "RUN_TAG": "crsp_survivors",
+  "RUN_TAG": "yahoo",
   "SECTOR_TYPES": [
     "sector",
     "subsector"
@@ -42,7 +42,7 @@
   "START_DATE": "2018-01-01",
   "TOP_FACTORS": 5,
   "TOP_N": 30,
-  "UNIVERSE_SOURCE": "crsp",
+  "UNIVERSE_SOURCE": "yahoo",
   "USE_FROZEN_DATA": true,
   "WALKFORWARD_WINDOW": "rolling"
 }
