@@ -1,6 +1,6 @@
 {
   "COSINE_QUANTILE": 0.25,
-  "CRSP_SURVIVORS_ONLY": false,
+  "CRSP_SURVIVORS_ONLY": true,
   "DAILY_START": "2021-01-01",
   "END_DATE": "2026-07-31",
   "GAMMA": 10.0,
@@ -34,7 +34,7 @@
   "REFRESH_TARGET_CACHE": false,
   "ROLLING_WINDOW_WEEKS": 208,
   "ROOT": "C:\\Users\\aamin\\ThemeCloner2",
-  "RUN_TAG": "crsp",
+  "RUN_TAG": "crsp_survivors",
   "SECTOR_TYPES": [
     "sector",
     "subsector"
