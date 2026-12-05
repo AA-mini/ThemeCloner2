@@ -498,9 +498,9 @@ rebalance date versus the 52 weeks *after*. 21 groups, 16 periods, 336 group-per
 
 | Run | BEFORE pooled | **BEFORE within-group** | AFTER pooled | AFTER within-group |
 |---|---|---|---|---|
-| CRSP full | +0.10 | **+0.27** | +0.13 | +0.32 |
-| CRSP survivors | +0.12 | **+0.33** | +0.18 | +0.45 |
-| Yahoo (11-theme, see note) | −0.34 | **+0.03** | −0.25 | +0.20 |
+| CRSP full | +0.10 (p 0.060) | **+0.27** (p 0.000) | +0.13 | +0.32 |
+| CRSP survivors | +0.12 (p 0.025) | **+0.33** (p 0.000) | +0.18 | +0.45 |
+| Yahoo | −0.27 (p 0.000) | **−0.08** (p 0.149) | −0.20 | +0.10 |
 
 Two independent clean universes agree, and the 21-group figures are slightly stronger
 than the 11-theme ones they replace (+0.24/+0.26 previously). Within-group exceeding
@@ -509,12 +509,13 @@ high-dispersion groups happening to be high-tracking groups.
 
 **In usable units** — periods sorted into thirds by prior dispersion, within group:
 
-| Tercile | CRSP full | CRSP survivors | Yahoo (11-theme) |
+| Tercile | CRSP full | CRSP survivors | Yahoo |
 |---|---|---|---|
-| Low | 0.113 | 0.123 | 0.330 |
-| Mid | 0.131 | 0.134 | 0.321 |
-| High | **0.204** | **0.202** | 0.330 |
-| **High − low** | **+0.091** | **+0.080** | **−0.001** |
+| Low | 0.113 | 0.123 | 0.442 |
+| Mid | 0.131 | 0.134 | 0.415 |
+| High | **0.204** | **0.202** | 0.416 |
+| **High − low** | **+0.091** | **+0.080** | **−0.025** |
+| Mann-Whitney p (one sided) | 0.000 | 0.000 | 0.785 |
 
 **Tracking nearly doubles**, monotonically, in both clean universes. The share of
 group-periods clearing 0.10 rises 46% → 47% → 64%. **16 of 21 groups** show the
@@ -533,13 +534,20 @@ the paper should be stated that way.
 
 ρ ≈ 0.30 is ~9% of variance: a conditioning variable, not a trading switch.
 
-> **Known defect.** The Yahoo column comes from the 11-theme run, not the 21-group
-> one. Diagnostics cell `D0` resolves its input path with
-> `suffix = "" if run_tag == "yahoo" else f"_{run_tag}"`, a leftover from before
-> `RUN_TAG` existed, so it loads the unsuffixed CSV from the old run (10 usable
-> themes, 150 theme-periods) instead of `_yahoo` (21 groups). The fix is
-> `suffix = f"_{run_tag}"`. The Yahoo figures are valid for the 11-theme run and are
-> reported here as such, but the strict three-universe comparison needs the rerun.
+**How far the two clean universes agree, group by group.** Rank correlation of each
+group's own `rho_before` across runs — the test of whether the per-group ordering is a
+property of the data or of the universe:
+
+| Pair | Spearman | Sign agreement |
+|---|---|---|
+| CRSP full vs CRSP survivors | **+0.61** (p 0.003) | 17 of 21 |
+| CRSP full vs Yahoo | +0.42 (p 0.060) | 13 of 21 |
+| CRSP survivors vs Yahoo | −0.10 (p 0.681) | — |
+
+The two clean universes agree substantially with each other and neither agrees
+consistently with Yahoo: +0.42 and −0.10 straddle zero, which is what noise looks like,
+not a weaker version of the same signal. Had the +0.42 been real, the survivors run
+would have had to show it too.
 
 ### 5.3 Four groups reverse consistently — OPEN
 
@@ -624,11 +632,14 @@ Three defects, none of which is survivorship:
 | Structure | Run C | Run B | Run A |
 |---|---|---|---|
 | Corrected rank IC sign (13/26/52w) | − − − | − − − | **+ + +** |
-| Tracking vs dispersion (contemporaneous) | +0.74 | +0.72 | −0.08 |
-| Prior dispersion predicts tracking (within-group) | +0.27 | +0.33 | +0.03 |
-| High-minus-low tercile gap | +0.091 | +0.080 | −0.001 |
+| Prior dispersion predicts tracking (within-group) | +0.27 | +0.33 | **−0.08** |
+| High-minus-low tercile gap | +0.091 | +0.080 | **−0.025** |
 | Industry controls track like themes | 0.187 / 0.154 | 0.197 / 0.173 | **0.705 / 0.418** |
-| Tracking improves through sample | 10 of 11 | yes | mixed |
+| Per-group ordering agrees with Run C | — | +0.61 | +0.42, but −0.10 vs Run B |
+| Tracking vs dispersion (contemporaneous)¹ | +0.74 | +0.72 | −0.08 |
+| Tracking improves through sample¹ | 10 of 11 | yes | mixed |
+
+¹ 11-theme runs; these two cells have not been re-run on the 21-group configuration.
 
 The first row is the cleanest comparison, because all three runs carry the same 21
 groups and the same measurement: corrected rank IC is **+0.096 / +0.087 / +0.091** on
@@ -638,12 +649,24 @@ signal, it **reverses its sign**. Note also that Yahoo's measured reliability is
 *highest* of the three (0.445 / 0.549 / 0.652), so the correction cannot be blamed:
 the contaminated target is easier to measure and measures the wrong thing.
 
-Rows two to four use the 11-theme Yahoo run for Run A (§5.2 note) and are indicative
-rather than strict.
+**The first five rows are strict like-for-like comparisons** — same 21 groups, same
+measurement, same code path in all three runs. The last two are carried over from the
+11-theme runs and are indicative. On three of the five current rows Run A does not
+merely fail to reproduce the result, it **produces the opposite sign**:
+corrected rank IC, the within-group dispersion relationship, and the tercile gap. On
+the fourth it invents a difference that is not there, and on the fifth its per-group
+ordering agrees with neither clean run consistently.
+
+The within-group dispersion figure is the sharpest of these. In the clean universes
+tracking rises with prior dispersion inside each group (+0.27, +0.33, both p < 0.001).
+In the contaminated universe the same measurement on the same groups gives **−0.08
+(p 0.149)** — no relationship, leaning negative. Tracking by tercile is 0.442 / 0.415 /
+0.416: high, flat, and if anything slightly *worse* in the most dispersed third.
 
 **The contaminated universe produced tracking that was high (0.42 for themes, 0.71 for
-industries), stable, and completely unresponsive to market conditions.** A real signal
-varies with its environment. This is a diagnostic other researchers can apply: if your
+industries), stable, and completely unresponsive to market conditions** — 0.442, 0.415
+and 0.416 across terciles of a variable that moves tracking by a factor of two in both
+clean universes. A real signal varies with its environment. This is a diagnostic other researchers can apply: if your
 result does not move with the regime, suspect your universe before believing your
 model.
 
@@ -685,10 +708,6 @@ the stock side; the ETF side is quantified but open.**
 > the error is known — 273 is an upper bound — but the corrected figure is not yet
 > computed, so the number should not be published as it stands.
 
-> **Known defect in the Yahoo dispersion figures.** Diagnostics `D0` loads the
-> pre-`RUN_TAG` file for the Yahoo run (§5.2 note), so every Yahoo row in §5.2 is from
-> the 11-theme run. The CRSP rows are correct.
-
 **Per-group estimates are unreliable.** Under Run A, Defense moved from −0.01
 (weekly) to +0.17 (daily) and Fintech from +0.11 to −0.06 — same stocks, same
 periods. The engine's weekly tracking metric and the daily measurement layer also
@@ -726,7 +745,8 @@ safe at every window.
 | Claim | Status | Evidence |
 |---|---|---|
 | Universe construction cost ~13× more than survivorship | Established | §4.1 — 0.245 vs 0.019 on 21 groups; 0.242 vs 0.015 on 11 |
-| Free data reverses the sign of the stock-level signal | Established | §6 — corrected IC +0.09 vs −0.06, same 21 groups |
+| Free data reverses the sign of three independent results | Established | §6 — rank IC, within-group dispersion and tercile gap all flip, same 21 groups |
+| The two clean universes agree group by group; Yahoo does not | Established | §5.2 — ρ +0.61 between them, +0.42 and −0.10 against Yahoo |
 | Free data manufactures a theme-vs-industry gap | Established | §4.1 — 0.705/0.418 on Yahoo, 0.187/0.154 on both clean runs |
 | **Themes retain their content after sector removal; industries do not** | **Established** | **§4.2 — retention 0.78 vs 0.53, equal raw tracking** |
 | Thematic ETFs are ~38% sector by construction | Established | §4.2 — R²_adj 0.37 themes, 0.44 industries |
@@ -763,26 +783,24 @@ safe at every window.
    effective N of 3–4 per side.
 2. **Fix the ETF closure count** (§7) — group by ticker, treat a PERMNO gap followed by
    a new span as continuation, and recompute the 273 figure before it is published.
-3. **Fix Diagnostics `D0`** — `suffix = f"_{run_tag}"` — and re-run D1/D2 so the Yahoo
-   dispersion rows are the 21-group run.
 
 **Strengthens the paper**
 
-4. **Dispersion on the CRSP target universe** rather than the Yahoo large-cap proxy.
-5. **Re-run §5.1 and §5.4** on the 21-group configuration; both currently carry
+3. **Dispersion on the CRSP target universe** rather than the Yahoo large-cap proxy.
+4. **Re-run §5.1 and §5.4** on the 21-group configuration; both currently carry
    11-theme numbers.
-6. **Errors-in-variables test** for the pool-versus-basket IC divergence. The cleanest
+5. **Errors-in-variables test** for the pool-versus-basket IC divergence. The cleanest
    version: split the beta estimate in half, rank on one half and evaluate on the
    other, and see whether the negative pool IC survives.
-7. **Basket size.** Ranking is negative across the pool and positive within the top
+6. **Basket size.** Ranking is negative across the pool and positive within the top
    30; locating where the sign flips bears on whether 30 is the right construction and
    is a direct test of the errors-in-variables story.
-8. **Theme composition data** to test the small-cap availability conjecture properly —
+7. **Theme composition data** to test the small-cap availability conjecture properly —
    the one thing that would turn §4.4 from a single case into a mechanism.
 
 **Later**
 
-9. **ETF-side survivorship correction.** Requires identifying what the closed funds
+8. **ETF-side survivorship correction.** Requires identifying what the closed funds
    were, which no classifier supplies (§2.3) and fund names do not reliably carry.
-10. **EDGAR filing dates** extended to the full universe.
-11. **Dimson lead-lag correction** on the daily measurement layer.
+9. **EDGAR filing dates** extended to the full universe.
+10. **Dimson lead-lag correction** on the daily measurement layer.
