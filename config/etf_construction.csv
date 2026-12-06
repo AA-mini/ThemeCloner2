@@ -1,0 +1,89 @@
+ticker,group,weighting,universe,index,basis,source,note
+BOTZ,Robotics & AI,cap,Global,Indxx Global Robotics & AI Thematic,verified,https://www.betashares.com.au/wp-content/uploads/2018/09/BetaShares-Global-Robotics-Artificial-Intelligence-ETF-Index-Methodology-1.pdf,
+ROBO,Robotics & AI,equal,Global,ROBO Global Robotics & Automation,verified,https://www.etftrends.com/robotics-ai-content-hub/robo-global-sub-index-series-puts-research-and-trend-monitoring-at-your-fingertips/amp/,
+IRBO,Robotics & AI,equal,Global,NYSE FactSet Global Robotics & AI,index family,,not in panel (delisted on Yahoo)
+ICLN,Clean Energy,cap,Global,S&P Global Clean Energy,index family,,
+QCLN,Clean Energy,cap,US-listed,Nasdaq Clean Edge Green Energy,verified,https://indexes.nasdaqomx.com/docs/methodology_cels.pdf,
+PBW,Clean Energy,equal,US-listed,WilderHill Clean Energy,verified,https://wildershares.com/about.php,
+CIBR,Cybersecurity,liquidity,Global,Nasdaq CTA Cybersecurity,verified,https://betashares.com.au/wp-content/uploads/2016/10/Nasdaq-CTA-Cybersecurity-IndexSM-Methodology-1.pdf,
+HACK,Cybersecurity,cap,Global,Nasdaq ISE Cyber Security Select,verified,https://amplifyetfs.com/hack/%20,index changed Jan 2024 (was Prime Cyber Defense)
+BUG,Cybersecurity,cap,Global,Indxx Cybersecurity,index family,,not in panel (79% coverage)
+ITA,Defense,cap,US,DJ US Select Aerospace & Defense,index family,,
+PPA,Defense,cap,US,SPADE Defense,verified,https://etf.pionline.com/fund/PPA,94% US
+XAR,Defense,equal,US,S&P Aerospace & Defense Select Industry,index family,https://www.etftrends.com/?p=172971,
+FINX,Fintech,cap,Global,Indxx Global FinTech Thematic,verified,https://www.etfstrategy.com/finx_us/,developed markets
+ARKF,Fintech,active,Global,(actively managed),index family,,
+IPAY,Fintech,cap,Global,Nasdaq CTA Global Digital Payments,verified,https://amplifyetfs.com/IPAY/,index changed Jan 2024 (was Prime Mobile Payments)
+PAVE,US Infrastructure,cap,US,Indxx US Infrastructure Development,verified,https://businessquant.com/etf/pave/,
+IFRA,US Infrastructure,equal,US,NYSE FactSet US Infrastructure,verified,https://www.ice.com/publicdocs/data/NYSE_FactSet_US_Infrastructure_Index_FS.pdf,
+MOO,Agribusiness,cap,Global,MarketVector Global Agribusiness,index family,,
+VEGI,Agribusiness,cap,Global,MSCI ACWI Select Agriculture Producers IMI,index family,,
+PBJ,Agribusiness,tiered,US,Dynamic Food & Beverage Intellidex,index family,https://etfdb.com/advisor_reports/PWC/,quant-score tiers; not re-checked after 2023 fund renames
+LIT,Critical Minerals,cap,Global,Solactive Global Lithium,verified,https://wp.globalxetfs.com/content/files/LIT-IM.pdf,
+COPX,Critical Minerals,cap,Global,Solactive Global Copper Miners,index family,,
+URA,Nuclear Energy,cap,Global,Solactive Global Uranium & Nuclear Components,verified,https://wp.globalxetfs.com/content/files/URA-IM.pdf,lesser of float cap and liquidity
+NLR,Nuclear Energy,cap,Global,MarketVector Global Uranium & Nuclear Energy,verified,https://marketvector.com:443/indices/hard-asset/mvis-global-uranium-nuclear-energy,
+PHO,Water,tiered,US-listed,Nasdaq OMX US Water,verified,https://etfdb.com/etf/PHO/,
+FIW,Water,cap,US-listed,ISE Clean Edge Water,verified,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FIW&Print=Y,issuer says modified cap; an older description says tiered equal-weight
+CGW,Water,cap,Global,S&P Global Water,index family,,
+WOOD,Timber & Forestry,cap,Global,S&P Global Timber & Forestry,index family,,
+CUT,Timber & Forestry,cap,Global,MSCI ACWI IMI Timber Select Capped,index family,,
+IGF,Global Infrastructure,cap,Global,S&P Global Infrastructure,index family,,
+GII,Global Infrastructure,cap,Global,S&P Global Infrastructure,index family,,
+NFRA,Global Infrastructure,cap,Global,STOXX Global Broad Infrastructure,index family,,
+TOLZ,Global Infrastructure,cap,Global,Dow Jones Brookfield Global Infrastructure,index family,,
+GDX,Precious Metals Miners,cap,Global,MarketVector Global Gold Miners,verified,https://marketvector.com:443/indices/hard-asset/mvis-global-uranium-nuclear-energy,
+GDXJ,Precious Metals Miners,cap,Global,MarketVector Global Junior Gold Miners,index family,,
+RING,Precious Metals Miners,cap,Global,MSCI ACWI Select Gold Miners IMI,index family,,
+SIL,Precious Metals Miners,cap,Global,Solactive Global Silver Miners,index family,,
+SILJ,Precious Metals Miners,cap,Global,Nasdaq Metals Focus Silver Miners,index family,,
+FDN,Internet & E-commerce,cap,US,Dow Jones Internet Composite,index family,,
+PNQI,Internet & E-commerce,cap,US-listed,Nasdaq Internet,index family,,
+IBUY,Internet & E-commerce,equal,Global,EQM Online Retail,verified,https://amplifyetfs.com/IBUY,at least 75% US by rule
+KRE,INDUSTRY: Banks,equal,US,S&P Regional Banks Select Industry,verified,https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-regional-banking-etf-kre,
+KBE,INDUSTRY: Banks,equal,US,S&P Banks Select Industry,index family,https://www.etftrends.com/?p=172971,
+IAT,INDUSTRY: Banks,cap,US,DJ US Select Regional Banks,index family,,
+KBWB,INDUSTRY: Banks,cap,US,KBW Nasdaq Bank,index family,,
+QABA,INDUSTRY: Banks,cap,US,Nasdaq OMX ABA Community Bank,verified,https://indexes.nasdaqomx.com/index/overview/ABQI,
+IBB,INDUSTRY: Biotech,cap,US-listed,Nasdaq Biotechnology,index family,https://www.etftrends.com/?p=172971,
+XBI,INDUSTRY: Biotech,equal,US,S&P Biotechnology Select Industry,verified,https://www.etftrends.com/?p=172971,
+KCE,INDUSTRY: Capital Markets,equal,US,S&P Capital Markets Select Industry,index family,https://www.etftrends.com/?p=172971,
+IAI,INDUSTRY: Capital Markets,cap,US,DJ US Select Investment Services,index family,,
+IHF,INDUSTRY: Health Care Providers,cap,US,DJ US Select Health Care Providers,index family,,
+XHS,INDUSTRY: Health Care Providers,equal,US,S&P Health Care Services Select Industry,index family,https://www.etftrends.com/?p=172971,
+ITB,INDUSTRY: Homebuilders,cap,US,DJ US Select Home Construction,index family,,
+XHB,INDUSTRY: Homebuilders,equal,US,S&P Homebuilders Select Industry,index family,https://www.etftrends.com/?p=172971,
+PKB,INDUSTRY: Homebuilders,tiered,US,Dynamic Building & Construction Intellidex,index family,https://etfdb.com/advisor_reports/PWC/,quant-score tiers; not re-checked after 2023 fund renames
+KIE,INDUSTRY: Insurance,equal,US,S&P Insurance Select Industry,index family,https://www.etftrends.com/?p=172971,
+IAK,INDUSTRY: Insurance,cap,US,DJ US Select Insurance,index family,,
+KBWP,INDUSTRY: Insurance,cap,US,KBW Nasdaq Property & Casualty,index family,,
+IHI,INDUSTRY: Medical Devices,cap,US,DJ US Select Medical Equipment,index family,,
+XHE,INDUSTRY: Medical Devices,equal,US,S&P Health Care Equipment Select Industry,index family,https://www.etftrends.com/?p=172971,
+XME,INDUSTRY: Metals & Mining,equal,US,S&P Metals & Mining Select Industry,index family,https://www.etftrends.com/?p=172971,
+PICK,INDUSTRY: Metals & Mining,cap,Global,MSCI ACWI Select Metals & Mining ex Gold & Silver IMI,index family,,
+AMLP,INDUSTRY: Midstream Energy,cap,US,Alerian MLP Infrastructure,index family,,
+MLPA,INDUSTRY: Midstream Energy,cap,US,Solactive MLP Infrastructure,index family,,
+ENFR,INDUSTRY: Midstream Energy,cap,North America,Alerian Midstream Energy Select,verified,https://etfdb.com/energy-infrastructure-content-hub/tap-into-canadian-energy-growth/,about 26% Canadian
+REM,INDUSTRY: Mortgage REITs,cap,US,FTSE Nareit All Mortgage Capped,index family,,
+MORT,INDUSTRY: Mortgage REITs,cap,US,MarketVector US Mortgage REITs,index family,,
+XES,INDUSTRY: Oil Services,equal,US,S&P Oil & Gas Equipment & Services Select Industry,index family,https://www.etftrends.com/?p=172971,
+OIH,INDUSTRY: Oil Services,cap,US-listed,MarketVector US Listed Oil Services 25,verified,https://marketvector.com:443/indices/hard-asset/mvis-global-uranium-nuclear-energy,
+IEZ,INDUSTRY: Oil Services,cap,US,DJ US Select Oil Equipment & Services,index family,,
+PXJ,INDUSTRY: Oil Services,tiered,US,Dynamic Oil Services Intellidex,index family,https://etfdb.com/advisor_reports/PWC/,quant-score tiers; not re-checked after 2023 fund renames
+PPH,INDUSTRY: Pharmaceuticals,cap,US-listed,MarketVector US Listed Pharmaceutical 25,index family,,PPH holds large foreign pharma ADRs
+XPH,INDUSTRY: Pharmaceuticals,equal,US,S&P Pharmaceuticals Select Industry,index family,https://www.etftrends.com/?p=172971,
+IHE,INDUSTRY: Pharmaceuticals,cap,US,DJ US Select Pharmaceuticals,index family,,
+XRT,INDUSTRY: Retail,equal,US,S&P Retail Select Industry,index family,https://www.etftrends.com/?p=172971,
+RTH,INDUSTRY: Retail,cap,US-listed,MarketVector US Listed Retail 25,index family,,
+SOXX,INDUSTRY: Semiconductors,cap,US-listed,NYSE/ICE Semiconductor,index family,,
+SMH,INDUSTRY: Semiconductors,cap,US-listed,MarketVector US Listed Semiconductor 25,index family,,
+XSD,INDUSTRY: Semiconductors,equal,US,S&P Semiconductor Select Industry,index family,https://www.etftrends.com/?p=172971,
+PSI,INDUSTRY: Semiconductors,tiered,US,Dynamic Semiconductors Intellidex,index family,https://etfdb.com/advisor_reports/PWC/,quant-score tiers; not re-checked after 2023 fund renames
+IGV,INDUSTRY: Software,cap,North America,S&P North American Expanded Technology Software,index family,,
+XSW,INDUSTRY: Software,equal,US,S&P Software & Services Select Industry,index family,https://www.etftrends.com/?p=172971,
+IYZ,INDUSTRY: Telecom,cap,US,DJ US Select Telecommunications,index family,,
+XTL,INDUSTRY: Telecom,equal,US,S&P Telecom Select Industry,index family,https://www.etftrends.com/?p=172971,
+XTN,INDUSTRY: Transportation,equal,US,S&P Transportation Select Industry,index family,https://www.etftrends.com/?p=172971,
+IYT,INDUSTRY: Transportation,price,US,Dow Jones Transportation Average,index family,,price-weighted average
+PEJ,INDUSTRY: Travel & Leisure,tiered,US,Dynamic Leisure & Entertainment Intellidex,index family,https://etfdb.com/advisor_reports/PWC/,quant-score tiers; not re-checked after 2023 fund renames
+JETS,INDUSTRY: Travel & Leisure,tiered,Global,US Global Jets,verified,https://www.tradingview.com/symbols/BMV-JETS/analysis,about 70% US airlines
