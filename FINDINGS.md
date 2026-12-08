@@ -900,8 +900,9 @@ volatility of the group's ETF blend after removing FF5 + momentum.
 **In the same window, theme volatility matters a lot.** When the theme's residual
 component is loud, tracking is higher (within-group ρ **+0.19** at 13 weeks, **+0.31** at
 52 weeks; 22–26 of 32 groups) and stock-level exposures are estimated more reliably
-(ρ **+0.31**, 31 of 32 groups; split-half reliability 0.30 → 0.41 from the calmest to
-the loudest third of 13-week windows). Calm windows give noisy estimates.
+(ρ **+0.31**, 31 of 32 groups; reliability (split-half, scaled to the full window) 0.30
+→ 0.41 from the calmest to the loudest third of 13-week windows). Calm windows give
+noisy estimates.
 
 **Measured beforehand, it barely predicts.** Run C / Run B, within group:
 

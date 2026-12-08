@@ -77,8 +77,8 @@ than the evaluation shows.
 **D9 — theme volatility (user's point 3).** We had previously tested dispersion across
 the small-cap pool (D1–D2), not the theme's own volatility.
 - *Same window:* loud theme → higher tracking (ρ +0.19 at 13w, +0.31 at 52w) and more
-  reliable stock-level exposure estimates (ρ +0.31, 31 of 32 groups; split-half
-  reliability 0.30 → 0.41 calm to loud). The user's intuition is right: calm windows
+  reliable stock-level exposure estimates (ρ +0.31, 31 of 32 groups; reliability
+  (split-half, scaled to the full window) 0.30 → 0.41 calm to loud). The user's intuition is right: calm windows
   give noisy estimates.
 - *Beforehand:* weak. Theme vol over the 63 days before a date predicts next-quarter
   tracking at +0.09 / +0.12 (t 1.7 / 2.7), partly market vol. Theme vol persists only
