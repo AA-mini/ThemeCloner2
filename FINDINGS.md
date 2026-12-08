@@ -734,13 +734,16 @@ could be used as a screen.
 | Fund | Group | Peer fit | Construction |
 |---|---|---|---|
 | PBJ | Agribusiness | 0.22–0.25 | tiered, US (a food & beverage fund) |
-| PEJ | Travel & Leisure (2 funds) | 0.49 | tiered, US |
 | IBUY | Internet & E-commerce | 0.51–0.53 | equal, global |
 | ARKF | Fintech | 0.56 | active, global |
 | KBWB | Banks | 0.69 | cap, US |
 | CGW | Water | 0.69–0.70 | cap, global |
 | XPH | Pharmaceuticals | 0.70–0.71 | equal, US |
 | ICLN | Clean Energy | 0.71–0.72 | cap, global |
+
+In two-fund groups both funds get the same fit, so neither can be singled out; the
+pairs that agree least are Critical Minerals (LIT, COPX; 0.44), Retail (XRT, RTH;
+0.47) and Travel & Leisure (PEJ, JETS; 0.48–0.49).
 
 The same fund is the worst in its group in most quarters, though quarter-to-quarter
 persistence of the fit itself is modest (within-group ρ +0.22 to +0.28).
@@ -922,9 +925,10 @@ predicts tracking less than the FF6-residual volatility does (+0.03 / +0.07 at 1
 weeks), and a theme's distinctness from sectors and industries predicts tracking
 *negatively* (−0.13 / −0.16 at 13 weeks, t −2.1 / −2.9): themes track better in the
 quarters when they move more like an industry. Distinctness itself is stable (mean 0.48
-for themes, 0.52 for industries; within-group SD 0.06). Tracking here is measured
-against the full ETF blend, which includes its industry part. Whether baskets capture
-the pure component is untested and is the next question for angle 3 (`HANDOFF.md`).
+for themes, 0.52 for industries; within-group SD 0.06 for themes, 0.07 for industries).
+Tracking here is measured against the full ETF blend, which includes its industry part.
+Whether baskets capture the pure component is untested and is the next question for
+angle 3 (`HANDOFF.md`).
 
 ---
 
@@ -1131,9 +1135,6 @@ work on angles 3 and 4 is planned in `HANDOFF.md`.
     factor-ownership, momentum and coherence results were built on free data).
 
 **Housekeeping**
-
-0. **Diagnostics D8 and D9** live in `dev/cell_D8.py` and `dev/cell_D9.py`; add them to
-   `Diagnostics.ipynb` as cells.
 
 12. **Re-track `period_scores.parquet`** with compression (zstd, float32, categorical
     keys — about 56% smaller; Yahoo about 76 MB, under GitHub's 100 MB limit) and remove

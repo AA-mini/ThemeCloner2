@@ -59,7 +59,7 @@ engine currently ignores both: fingerprints use a 208-week window regardless of 
 the theme was quiet or loud, and the target blend is whatever the ETFs hold, including
 their industry part.
 
-## 4. What we found on 8 December (D8, D9 — in `dev/`, results in FINDINGS §4.7, §5.6)
+## 4. What we found on 8 December (D8, D9 — in `Diagnostics.ipynb`, results in FINDINGS §4.7, §5.6)
 
 **D8 — ill-fitting funds (user's point 2).** Some funds fit their group badly, measured
 ex ante: PBJ in Agribusiness (peer fit 0.22–0.25; a food & beverage fund), IBUY in
@@ -110,11 +110,14 @@ Each step says whether it is a bolt-on (diagnostic, engine untouched) or an engi
 switch (needs a run). Fix thresholds before looking at results.
 
 **A. Housekeeping (first session)**
-1. Push this commit (FINDINGS, HANDOFF, CLAUDE.md, `dev/`, D8/D9 outputs).
-2. Add `dev/cell_D8.py` and `dev/cell_D9.py` to `Diagnostics.ipynb` as cells D8 and D9;
-   run them; check the numbers match FINDINGS §4.7 / §5.6.
-3. Add a `RUN_LABEL` switch to cell 1a (appended to `RUN_TAG`, default `""`) so variant
-   runs don't overwrite Run C.
+1. ~~Push the handover commit (FINDINGS, HANDOFF, CLAUDE.md, D8/D9 drafts and outputs).~~
+   **Done** (`3c0c460`, pushed).
+2. ~~Add D8 and D9 to `Diagnostics.ipynb`; run them; check the numbers match FINDINGS
+   §4.7 / §5.6.~~ **Done** (9 Dec). D8 and D9 are cells in `Diagnostics.ipynb`; the
+   `dev/` drafts are deleted. Numbers reproduce; D9 now also computes the reliability
+   result (+0.31, 31 of 32; terciles 0.30 / 0.33 / 0.41), which previously had no code.
+3. ~~Add a `RUN_LABEL` switch to cell 1a.~~ **Done** (9 Dec). Appended to `RUN_TAG`,
+   default `""`. `outputs/run_config.json` is not tagged, so each run overwrites it.
 4. Re-track `period_scores.parquet` with compression (zstd level 9, float32 values,
    categorical keys — ~56% smaller; Yahoo ~76 MB, under GitHub's 100 MB limit) and remove
    its line from `.gitignore`. The user asked for this explicitly. Check the CRSP version
@@ -133,20 +136,72 @@ switch (needs a run). Fix thresholds before looking at results.
    window. Themes vs industries; compare with `corr_raw`. This is the direct test of
    "non-sector, non-industry content", which §4.5 only approached through single-sector
    removal.
+7. D11 (later): holdings check on Precious Metals Miners. The one theme that works
+   (§4.6) may partly be finding its funds' own constituents, since index membership and
+   ETF flows move those stocks together. Pull SEC N-PORT holdings (quarterly, from 2019)
+   for GDX, GDXJ, RING, SIL and SILJ; at each rebalance date, record what share of the
+   basket the funds held, drop those names and measure tracking again (placebos as
+   usual). If tracking holds, the success is not a rediscovered constituent list. Extend
+   to other groups only if it matters here. This is a test, not a reclassification
+   (rule 4). Output group-level shares only; the CUSIP-to-PERMNO match uses CRSP and
+   stays local.
 
-**D. Angle 4 — activity-weighted estimation (bolt-on first, then engine switch)**
-7. D11: for each group-date, score the eligible pool three ways from trailing CRSP daily
-   data: (i) engine score; (ii) correlation with the theme's residual over the trailing
-   252 days; (iii) the same on activity-weighted days (e.g. weights ∝ 21-day theme vol, or
-   loudest third of days). Evaluate against forward exposure (rank IC, reliability-
-   corrected) and as 30-stock baskets (tracking), split by theme-vol state.
-8. If (iii) beats (i) and (ii), build it into the engine behind a switch.
-9. Monthly cycle: one Run C with `REBALANCE_FREQ = "M"` and a fast vol read — check
-   runtime first.
+**D. Angle 4 — regime mechanism and activity-weighted estimation (bolt-ons first, then
+engine switch)**
+
+*Note — Dimson correction moves up* (from FINDINGS §9 item 15). If small caps trade
+less in stress, the daily correlation bias changes with the regime, so it can feed into
+the regime results (D1, D9, and D12–D13 below), not only shrink them as §7 assumes.
+Check that those results survive a Dimson correction (one lead and one lag) in the
+measurement layer before reading them as evidence.
+
+8. D12: split pool dispersion into theme signal and stock noise. D1 measures the raw
+   cross-sectional spread of the pool's returns, which mixes theme signal (helps
+   tracking) with stock-specific noise (hurts it); D9 measured only the signal side. For
+   each group-date: σ_θ² = variance of the blend's FF6 residual (as in D9); σ_e² = mean
+   idiosyncratic variance of pool stocks after removing their exposure to that residual;
+   signal-to-noise = σ_θ² / (σ_e²/30). Add common idiosyncratic volatility (Herskovic,
+   Kelly, Lustig & Van Nieuwerburgh 2016) as the market-wide noise measure. Tests, fixed
+   in advance: (a) within group, does signal-to-noise predict tracking, before and in
+   the window; (b) does raw dispersion add anything once it is included; (c) in the
+   reversing groups (Cybersecurity, Robotics & AI, Telecom; §5.3), do high-dispersion
+   periods show rising σ_e with flat σ_θ?
+9. D13: is it better replication or a louder theme? Correlation rises mechanically when
+   the theme's variance rises (Forbes & Rigobon 2002), which matters most for D9's
+   same-window result. By regime (D1 terciles, D9 theme-vol terciles), report alongside
+   `corr_raw`: basket beta to the blend, tracking error, a Forbes–Rigobon-adjusted
+   correlation, and a hit rate (on days the theme residual moves more than 2σ, share
+   where the basket moves the same way), split into up and down days. If correlation
+   rises with regime but beta and hit rate do not, the regime effect is the theme
+   getting louder, not the engine replicating better.
+10. D14: for each group-date, score the eligible pool three ways from trailing CRSP daily
+    data: (i) engine score; (ii) correlation with the theme's residual over the trailing
+    252 days; (iii) the same on activity-weighted days (e.g. weights ∝ 21-day theme vol,
+    or loudest third of days). Evaluate against forward exposure (rank IC, reliability-
+    corrected) and as 30-stock baskets (tracking), split by theme-vol state.
+11. If (iii) beats (i) and (ii), build it into the engine behind a switch.
+12. Monthly cycle: one Run C with `REBALANCE_FREQ = "M"` and a fast vol read — check
+    runtime first.
 
 **E. Literature**
-10. Position against the user's papers (Candès et al. FAJ 2025 first). Our contribution
+13. Position against the user's papers (Candès et al. FAJ 2025 first). Our contribution
     vs theirs: we discover members from ETF returns; they test given baskets.
+
+**F. Later engine switches (each needs a run with its own `RUN_LABEL`; ask first)**
+14. Extra factors in the residualisation: rates (TLT), commodities (gold, oil, copper).
+    Not ARKK or other speculative-growth ETFs: they are themselves thematic funds, so
+    using them would be circular. A commodity factor is dropped for a group whose blend
+    correlates with it above a threshold fixed before the run (so gold stays in Precious
+    Metals Miners' theme) — a rule on data, not a hand choice. Question: does the
+    Cybersecurity / Robotics & AI reversal (§5.3) disappear? Switch default: off.
+    Note: `INCLUDE_COMMODITY` already exists in cell 1a (adds DBC/DBE/DBB/GLD/DBA via
+    `get_combined_factors` in `src/residualize.py`). It only acts when the factor data
+    is re-pulled (`USE_FROZEN_DATA = False`, which overwrites `data/`), and it applies to
+    every group at once, with no rates factor and no per-group drop rule. Extend it
+    rather than adding a second switch, and make it work from frozen data.
+15. Noise-weighted baskets: inverse-idiosyncratic-variance weights, or a ridge tracking
+    regression, in place of equal weights. Should matter most where σ_e is high, so read
+    it against D12. Switch default: equal weight.
 
 ## 6. Decision log (most recent first)
 
