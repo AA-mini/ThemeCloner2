@@ -1,0 +1,175 @@
+# HANDOFF — 8 December 2026
+
+Moving from the claude.ai chat to Claude Code. This file is the state of the project,
+the new direction, and the next steps. `CLAUDE.md` holds the working rules;
+`FINDINGS.md` holds every result with its evidence.
+
+---
+
+## 1. Where things stand
+
+- **Engine and data are settled.** CRSP point-in-time universe (Run C) is the result
+  universe; Run B (survivors) and Run A (Yahoo) are controls. 32 groups (14 themes, 18
+  industry controls chosen by a fixed rule, C10–C11). 11 GICS sectors as yardsticks.
+  All three runs are committed (`167fe7e`, `cece2a9`, `8e3f9fc`); D5–D7 in `c352127`.
+- **The paper is parked**, not abandoned. It would be built on angles 1 and 2 below;
+  `FINDINGS.md` §9 lists what it still needs. Target journals were FAJ / JPM / JFDS.
+  The July draft (`ThemeCloner_Draft.docx`, in the claude.ai project) is obsolete: its
+  claims (factor ownership, Water > Financials, momentum battery, 0.78–0.95 tracking)
+  were built on free Yahoo data.
+- **Work now moves to angles 3 and 4**, which the user finds more interesting. The user
+  will add findings from other papers in this space at the start of the next session.
+
+## 2. The four angles
+
+| # | Angle | Status | Where |
+|---|---|---|---|
+| 1 | How the stock universe is built decides results; survivorship barely matters | Established; paper spine | FINDINGS §4.1, §6 |
+| 2 | Holdings-free replication works better for industries than themes (tracking; ranking across the pool, not inside the basket); ETF construction doesn't explain it; Precious Metals is the exception | Supported; paper core | §4.2–§4.4, §4.6 |
+| 3 | How much of a theme is its sector/industry | Descriptive so far; **new focus** | §4.5, §4.7, §5.6 |
+| 4 | Regime: when replication works | Supported (dispersion); **new focus** | §5.1–§5.3, §5.6 |
+
+What angles 3 and 4 have shown so far:
+
+- Themes lose less tracking than industries when their sector is removed (0.022 vs
+  0.068, p 0.002) but keep no more afterwards (0.124 vs 0.143, p 0.60). Most of the loss
+  is closeness to the yardstick (ρ +0.66).
+- Themes are about as distinct from the sector-and-industry map as industries are from
+  each other (median 49% vs 41% of residual variance explained). Some themes are
+  relabelled industries: Cybersecurity ≈ Software, Critical Minerals ≈ Metals & Mining,
+  Robotics & AI ≈ Semiconductors.
+- Tracking rises about half in the most dispersed third of periods (pool dispersion
+  measured beforehand, within-group ρ +0.24 / +0.26), for industries as much as themes.
+- Theme volatility (new, D9): strong in the same window, weak beforehand; the part of
+  a theme that helps tracking is its industry-like part (§5.6, and section 4 here).
+
+## 3. The research question for the new phase
+
+Candès, Hastie, Hogan, Kahn, Luo & Spector (FAJ 2025, "Thematic Investing: A
+Risk-Based Perspective") define a theme as a significant *transient* correlation among
+residual returns and test it on given baskets. We discover members from ETF returns.
+Combining angles 3 and 4:
+
+> **When is a theme a separate, trackable thing — and can a returns-based engine find
+> it in those periods and not otherwise?**
+
+Two properties, both measurable from returns: how **distinct** the theme is from sectors
+and industries (angle 3), and how **active** its residual component is (angle 4). The
+engine currently ignores both: fingerprints use a 208-week window regardless of whether
+the theme was quiet or loud, and the target blend is whatever the ETFs hold, including
+their industry part.
+
+## 4. What we found on 8 December (D8, D9 — in `dev/`, results in FINDINGS §4.7, §5.6)
+
+**D8 — ill-fitting funds (user's point 2).** Some funds fit their group badly, measured
+ex ante: PBJ in Agribusiness (peer fit 0.22–0.25; a food & beverage fund), IBUY in
+Internet (0.51–0.53), ARKF in Fintech (0.56, active), CGW in Water and ICLN in Clean
+Energy (~0.70). Dropping the worst fund raises the group's agreement (+0.11 for themes;
++0.38 for Agribusiness) but the *existing* baskets don't track the pruned blend better
+(−0.005 to −0.007) — evaluation only, since the baskets were selected using all funds.
+Group agreement predicts tracking and ranking across groups (ρ +0.40 to +0.50) but is
+not a timing signal within groups (−0.04 to −0.08). **The engine already has the
+screen** — `MIN_ETF_AGREEMENT` in cell 1a / `MatchingConfig.min_etf_agreement`, set to
+0.0 (off), suggested value 0.4, never run. Matching uses the 75th-percentile distance
+across funds, so a dissenting fund can veto good candidates: selection may suffer more
+than the evaluation shows.
+
+**D9 — theme volatility (user's point 3).** We had previously tested dispersion across
+the small-cap pool (D1–D2), not the theme's own volatility.
+- *Same window:* loud theme → higher tracking (ρ +0.19 at 13w, +0.31 at 52w) and more
+  reliable stock-level exposure estimates (ρ +0.31, 31 of 32 groups; split-half
+  reliability 0.30 → 0.41 calm to loud). The user's intuition is right: calm windows
+  give noisy estimates.
+- *Beforehand:* weak. Theme vol over the 63 days before a date predicts next-quarter
+  tracking at +0.09 / +0.12 (t 1.7 / 2.7), partly market vol. Theme vol persists only
+  +0.28 quarter to quarter — loud spells are shorter than the quarterly cycle.
+- *Pure theme:* vol of the component left after sectors and industries predicts less
+  (+0.03 / +0.07), and distinctness predicts tracking *negatively* (−0.13 / −0.16):
+  themes track better when they move like an industry. Caveat: tracking is measured
+  against the full ETF blend, which contains the industry part.
+
+**What this means for the user's vol-qualifier idea.** A quarterly vol gate would buy
+little, because quarterly vol barely carries over. Two versions could work and are
+testable:
+1. **Weight the estimation, don't gate it.** Keep a long window but weight each day by
+   how active the theme was (or use only the loud days) when estimating stock-to-theme
+   exposure. This uses the loud periods where estimates are reliable without throwing
+   away sample size. A hard cut on a short window (e.g. PCs from the last quarter only)
+   would be noisy — at 13 weeks reliability is ~0.35 even before any cut.
+2. **Decide faster.** Monthly rebalancing (`REBALANCE_FREQ = "M"` exists) with a 21-day
+   vol read, so loud spells are caught while they last.
+
+On the PCs specifically: the 15 factors come from 208 weeks of ≥$1bn stocks, so a theme
+that is loud for one quarter is diluted and may not be among the 15 at all. Rather than
+re-estimating PCs on short windows, test a direct exposure (correlation with the theme's
+residual) estimated on activity-weighted days, against the engine's PC-based score.
+
+## 5. Next steps, in order
+
+Each step says whether it is a bolt-on (diagnostic, engine untouched) or an engine
+switch (needs a run). Fix thresholds before looking at results.
+
+**A. Housekeeping (first session)**
+1. Push this commit (FINDINGS, HANDOFF, CLAUDE.md, `dev/`, D8/D9 outputs).
+2. Add `dev/cell_D8.py` and `dev/cell_D9.py` to `Diagnostics.ipynb` as cells D8 and D9;
+   run them; check the numbers match FINDINGS §4.7 / §5.6.
+3. Add a `RUN_LABEL` switch to cell 1a (appended to `RUN_TAG`, default `""`) so variant
+   runs don't overwrite Run C.
+4. Re-track `period_scores.parquet` with compression (zstd level 9, float32 values,
+   categorical keys — ~56% smaller; Yahoo ~76 MB, under GitHub's 100 MB limit) and remove
+   its line from `.gitignore`. The user asked for this explicitly. Check the CRSP version
+   contains nothing beyond what was tracked before the size problem.
+
+**B. ETF screen — the selection test for point 2 (engine switch, one run)**
+5. Run C with `MIN_ETF_AGREEMENT = 0.4`, `RUN_LABEL = "_agree04"`. Compare with Run C on
+   tracking, rank IC (pool and basket) and agreement, group by group — especially
+   Agribusiness, Internet, Fintech, Water, Clean Energy. Report the audit trail of which
+   funds were dropped (`dropped_for_agreement`). 2-fund groups are untouched by design.
+   Wait for the papers the user is bringing before choosing other screens.
+
+**C. Angle 3 — does the engine capture the pure theme? (bolt-on, needs CRSP locally)**
+6. D10: tracking against the *pure* component — correlate the basket residual and the
+   blend residual after removing FF6 + 11 sectors + industry blends, in each forward
+   window. Themes vs industries; compare with `corr_raw`. This is the direct test of
+   "non-sector, non-industry content", which §4.5 only approached through single-sector
+   removal.
+
+**D. Angle 4 — activity-weighted estimation (bolt-on first, then engine switch)**
+7. D11: for each group-date, score the eligible pool three ways from trailing CRSP daily
+   data: (i) engine score; (ii) correlation with the theme's residual over the trailing
+   252 days; (iii) the same on activity-weighted days (e.g. weights ∝ 21-day theme vol, or
+   loudest third of days). Evaluate against forward exposure (rank IC, reliability-
+   corrected) and as 30-stock baskets (tracking), split by theme-vol state.
+8. If (iii) beats (i) and (ii), build it into the engine behind a switch.
+9. Monthly cycle: one Run C with `REBALANCE_FREQ = "M"` and a fast vol read — check
+   runtime first.
+
+**E. Literature**
+10. Position against the user's papers (Candès et al. FAJ 2025 first). Our contribution
+    vs theirs: we discover members from ETF returns; they test given baskets.
+
+## 6. Decision log (most recent first)
+
+- 8 Dec: paper parked; focus moves to angles 3 and 4. D8, D9 written and run.
+- 6 Dec: FINDINGS rewritten for 32 groups. Three claims withdrawn (themes retain content
+  after sector removal; industries don't rank better; free data manufactures the gap).
+  Review found the ranking gap sits below the basket, and the basket-selection channel
+  for ETF construction is untested.
+- D5–D7 construction test: documented labels first, then returns-based exposures
+  estimated in each window, because today's composition may not describe a fund across
+  the whole window. Construction explains none of the tracking gap and at most ~27% of
+  the ranking gap (~6% without the eight funds whose index changed or is unverified).
+- Runs A, B, C re-run on 32 groups with 20 placebos (6 Dec).
+- Controls expanded from 7 to 18 by a fixed rule; yardsticks = 11 GICS sectors only. Oil &
+  Gas E&P dropped as a near-copy of XLE (0.921). ARKG removed; KRE/IGV/XBI became
+  controls.
+- Block bootstrap replaced by group-label permutation (4 effective years make period
+  resampling unreliable). Retention ratio replaced by `loss` (the ratio drops 30% of the
+  data). Yahoo `period_scores.parquet` un-tracked (129 MB). `N_PLACEBOS` fixed at 20.
+
+## 7. Things that exist only outside the repo
+
+- claude.ai project "Thematic Engine": July-era HANDOFF/FINDINGS/draft (obsolete), and
+  V1-era instructions. Nothing there is needed to continue.
+- `ThemeCloner_V3_run_results.zip` (git-ignored) on the user's machine.
+- CRSP extract and derived panels: `data/crsp*` on the user's machine only.
