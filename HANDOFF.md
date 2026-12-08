@@ -117,11 +117,18 @@ switch (needs a run). Fix thresholds before looking at results.
    `dev/` drafts are deleted. Numbers reproduce; D9 now also computes the reliability
    result (+0.31, 31 of 32; terciles 0.30 / 0.33 / 0.41), which previously had no code.
 3. ~~Add a `RUN_LABEL` switch to cell 1a.~~ **Done** (9 Dec). Appended to `RUN_TAG`,
-   default `""`. `outputs/run_config.json` is not tagged, so each run overwrites it.
-4. Re-track `period_scores.parquet` with compression (zstd level 9, float32 values,
-   categorical keys — ~56% smaller; Yahoo ~76 MB, under GitHub's 100 MB limit) and remove
-   its line from `.gitignore`. The user asked for this explicitly. Check the CRSP version
-   contains nothing beyond what was tracked before the size problem.
+   default `""`. Each run's manifest and artifacts folder now keep its full config
+   (`0b7df07`), since `outputs/run_config.json` is overwritten by every run.
+4. ~~Re-track `period_scores.parquet`.~~ **Done differently** (9 Dec): the full file stays
+   git-ignored; an eligible-only copy, `period_scores_eligible.parquet`, is tracked —
+   eligible rows only, every column, full float64 precision, zstd level 9. Sizes: crsp
+   17.8 MB, crsp_survivors 13.8 MB, yahoo 30.0 MB (full files 93.5 / 71.2 / 135.4 MB).
+   Cell 4b2 now writes it on every run; `dev/oneoff_period_scores_eligible.py` created it
+   for the three existing runs and checked it reads back identical. Diagnostics D0 loads
+   it when the full file is missing; every D-cell (D1, D6) uses eligible rows only, every
+   basket name is eligible, and D1 gives an identical table from either file. Both CRSP
+   files equal the versions tracked before the size problem (`167fe7e`, `cece2a9`): engine
+   outputs keyed by PERMNO, no prices, returns or market caps.
 
 **B. ETF screen — the selection test for point 2 (engine switch, one run)**
 5. Run C with `MIN_ETF_AGREEMENT = 0.4`, `RUN_LABEL = "_agree04"`. Compare with Run C on

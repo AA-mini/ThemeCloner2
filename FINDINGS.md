@@ -1137,9 +1137,9 @@ work on angles 3 and 4 is planned in `HANDOFF.md`.
 
 **Housekeeping**
 
-12. **Re-track `period_scores.parquet`** with compression (zstd, float32, categorical
-    keys — about 56% smaller; Yahoo about 76 MB, under GitHub's 100 MB limit) and remove
-    it from `.gitignore`.
+12. ~~**Re-track `period_scores.parquet`.**~~ Done (9 Dec) as an eligible-only copy,
+    `period_scores_eligible.parquet` (exact, zstd; 14–30 MB per run); the full file stays
+    git-ignored. Every diagnostic uses eligible rows only (`HANDOFF.md` §5, step 4).
 
 **Later**
 

@@ -56,11 +56,11 @@ only. We are **categorising already-defined thematic ETFs, not defining themes.*
 | `ThemeCloner_V2_WalkForward_revised.ipynb` | Main engine notebook. Cell `1a` holds every switch. `4b2` exports artifacts, `4d0` measurement setup, `4d` Test 1 (rank IC + reliability), `4e` Test 2 (sector removal). |
 | `Diagnostics.ipynb` | D0 setup (loads `runs` dict from artifacts), D1–D3 regime/crowding, D5–D7 ETF construction test, D8 ill-fitting funds, D9 theme volatility. |
 | `CRSP_build.ipynb` | Builds CRSP panels and point-in-time membership; C10–C11 industry-control screen. |
-| `dev/` | Diagnostic drafts not yet in `Diagnostics.ipynb` (currently the D4 draft). |
+| `dev/` | Diagnostic drafts not yet in `Diagnostics.ipynb` (currently the D4 draft), and one-off scripts (`oneoff_*.py`). |
 | `src/` | Engine modules (`*_v3.py` are current; others are V1/V2, reused for data pull, residualisation, RP-PCA). |
 | `config/etfs.csv` | 106 ETFs: `theme` type rows define the 32 groups; `sector` = 11 GICS yardsticks; `factor` = style ETFs. |
 | `config/etf_construction.csv` | Weighting and index universe for the 88 scored ETFs, with source/basis. |
-| `outputs/artifacts/<RUN_TAG>/` | Per-run engine artifacts (evaluation, baskets, manifest; `period_scores.parquet` is git-ignored). |
+| `outputs/artifacts/<RUN_TAG>/` | Per-run engine artifacts (evaluation, baskets, manifest, `period_scores_eligible.parquet`; the full `period_scores.parquet` is git-ignored). |
 | `outputs/test1_*_daily_<RUN_TAG>.csv`, `test2_*` | Measurement-layer results per run. |
 | `outputs/d*_*.csv` | Diagnostic outputs. |
 | `data/` | Frozen panels. `data/crsp*` are local only (licensed). |
@@ -95,4 +95,5 @@ add a `RUN_LABEL` switch appended to `RUN_TAG` (default `""`).
   `nbformat.validate` after editing JSON.
 - Module names can't start with digits.
 - `outputs/artifacts/*/period_scores.parquet` is git-ignored because Yahoo's exceeded
-  100 MB. Pending: re-track it compressed (see `HANDOFF.md`).
+  100 MB. `period_scores_eligible.parquet` (eligible rows, exact, zstd) is tracked
+  instead, and Diagnostics D0 falls back to it when the full file is missing.
