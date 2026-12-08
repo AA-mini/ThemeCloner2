@@ -130,12 +130,46 @@ switch (needs a run). Fix thresholds before looking at results.
    files equal the versions tracked before the size problem (`167fe7e`, `cece2a9`): engine
    outputs keyed by PERMNO, no prices, returns or market caps.
 
+*Note — files without a run tag always hold the LAST run, whatever it was.* Only
+`outputs/artifacts/<RUN_TAG>/`, `test1_*_<RUN_TAG>.csv`, `test2_*_<RUN_TAG>.csv` and
+`repro_reference_<RUN_TAG>_*.pkl` are per run. Everything else the engine writes is
+overwritten by each run: `outputs/run_config.json` (also rewritten whenever cell 1a is
+re-run), `outputs/v3_*.csv`, `outputs/fig_v3_chart*.png`, `outputs/semantic_review_*.csv`
+and `data/wf_*.parquet`. As of 8 Dec they hold `crsp_agree04`, not Run C (and
+`run_config.json` holds the reset cell 1a). Read run settings from
+`outputs/artifacts/<RUN_TAG>/run_config.json` or the manifest's `config` key, never from
+the untagged files; after a variant run, re-run Run C before using them.
+
 **B. ETF screen — the selection test for point 2 (engine switch, one run)**
 5. Run C with `MIN_ETF_AGREEMENT = 0.4`, `RUN_LABEL = "_agree04"`. Compare with Run C on
    tracking, rank IC (pool and basket) and agreement, group by group — especially
    Agribusiness, Internet, Fintech, Water, Clean Energy. Report the audit trail of which
    funds were dropped (`dropped_for_agreement`). 2-fund groups are untouched by design.
    Wait for the papers the user is bringing before choosing other screens.
+
+   **Done** (run `3b5e393`, analysed 8 Dec; report only, FINDINGS not yet updated).
+   - *What changed:* 33 of 608 group-quarters, only Agribusiness (19), Fintech (9) and
+     Internet & E-commerce (5); baskets changed in exactly those 33. Water and Clean
+     Energy never fell below 0.4. Dropped (fund-quarters): PBJ 19, MOO 3, VEGI 2; ARKF 5,
+     IPAY 5; IBUY 5, FDN 3, PNQI 1. 10 quarters were left with one fund (Agribusiness 5,
+     Internet 4, Fintech 1). The run did not save `dropped_for_agreement`; the list was
+     rebuilt with the engine's own `build_theme_reference_sets` from the saved in-sample
+     factors and matches both runs' fund counts in all 608 group-quarters.
+   - *Result* (30 measurable quarters at 13w, 26 at 52w; paired by quarter, agree04 − C):
+     tracking vs the all-fund average falls (13w −0.063, 10 up / 20 down; 52w −0.019);
+     vs the trimmed average it does not improve (13w −0.030, median +0.011, 17 / 13; 52w
+     −0.002, 13 / 13). Run C's baskets track the all-fund average better than the
+     trimmed one; agree04's lean the other way — the target moved, the baskets did not get
+     better at hitting it. Within-basket rank IC rises (+0.08 to +0.09, about 2 : 1); pool
+     IC barely moves (+0.00 to +0.04). Agribusiness gains slightly against its trimmed
+     average (+0.01 / +0.03); Fintech and Internet lose against both. Engine placebo pass
+     rate unchanged (17% / 17% at 13w); a pool-draw placebo passes less often. Three
+     groups, 30 quarters, mostly Agribusiness: descriptive. Per-ETF tracking for the run
+     is in `outputs/d6_per_etf_crsp_agree04.csv`.
+   - *Cell 6f's "0% dropped at 0.4"* is measured after the filter, on surviving funds in
+     groups that still have 3+ funds (946 = the 271 untrimmed group-quarters). Before the
+     filter, 4.3% of 1,045 fund-quarters sit below 0.4. The 19.7% in the `matching_v3.py`
+     comment is from the 30 Jul 11-theme run.
 
 **C. Angle 3 — does the engine capture the pure theme? (bolt-on, needs CRSP locally)**
 6. D10: tracking against the *pure* component — correlate the basket residual and the
@@ -235,3 +269,6 @@ measurement layer before reading them as evidence.
   V1-era instructions. Nothing there is needed to continue.
 - `ThemeCloner_V3_run_results.zip` (git-ignored) on the user's machine.
 - CRSP extract and derived panels: `data/crsp*` on the user's machine only.
+- Walk-forward history `data/wf_*.parquet` (per-PERMNO residual returns, betas,
+  loadings): local only since `1f9dd4c`. Commits from `3f1d20b` (2 Dec) to `3b5e393`
+  still contain them; whether to rewrite history is the user's decision (pending).
