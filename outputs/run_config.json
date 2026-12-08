@@ -17,7 +17,7 @@
   "MIN_CANDIDATE_R2": 0.05,
   "MIN_COSINE": 0.15,
   "MIN_ETF_ADJUSTED_R2": 0.05,
-  "MIN_ETF_AGREEMENT": 0.0,
+  "MIN_ETF_AGREEMENT": 0.4,
   "MIN_ETF_MATCH_FRACTION": 0.5,
   "MIN_ETF_R2": 0.1,
   "MIN_FORWARD_OBS": 4,
@@ -34,7 +34,8 @@
   "REFRESH_TARGET_CACHE": false,
   "ROLLING_WINDOW_WEEKS": 208,
   "ROOT": "C:\\Users\\aamin\\ThemeCloner2",
-  "RUN_TAG": "yahoo",
+  "RUN_LABEL": "_agree04",
+  "RUN_TAG": "crsp_agree04",
   "SECTOR_TYPES": [
     "sector",
     "subsector"
@@ -42,7 +43,7 @@
   "START_DATE": "2018-01-01",
   "TOP_FACTORS": 5,
   "TOP_N": 30,
-  "UNIVERSE_SOURCE": "yahoo",
+  "UNIVERSE_SOURCE": "crsp",
   "USE_FROZEN_DATA": true,
   "WALKFORWARD_WINDOW": "rolling"
 }
